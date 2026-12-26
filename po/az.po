@@ -1,0 +1,173 @@
+# Azerbaijani translation for raider.
+# Copyright (C) 2026 raider's COPYRIGHT HOLDER
+# This file is distributed under the same license as the raider package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Ramal Rahimov <jhonaluman@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: raider main\n"
+"Report-Msgid-Bugs-To: https://github.com/ADBeveridge/raider/issues\n"
+"POT-Creation-Date: 2026-02-06 18:27+0000\n"
+"PO-Revision-Date: 2026-12-26 05:20+0300\n"
+"Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
+"Language-Team: Azerbaijan Linux Community <https://azelinux.com>\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/com.github.ADBeveridge.Raider.desktop.in.in:3 data/com.github.ADBeveridge.Raider.metainfo.xml.in.in:6 src/raider-application.c:167 src/raider-application.c:223 src/raider-window.blp:9 src/raider-window.blp:37
+msgid "File Shredder"
+msgstr "Fayl xırdalayıcısı"
+
+#: data/com.github.ADBeveridge.Raider.desktop.in.in:4 data/com.github.ADBeveridge.Raider.metainfo.xml.in.in:7
+msgid "Permanently delete your files"
+msgstr "Fayllarınızı həmişəlik silin"
+
+#: data/com.github.ADBeveridge.Raider.desktop.in.in:9
+msgid "delete;remove;permanently;files;shred;data;"
+msgstr "sil;həmişəlik;fayl;xırdala;verilən;delete;remove;permanently;files;shred;data;"
+
+#: data/com.github.ADBeveridge.Raider.metainfo.xml.in.in:9
+msgid "File Shredder is a file deletion program designed to permanently remove sensitive files from your computer, enhancing data privacy."
+msgstr "Fayl xırdalayıcısı həssas faylları kompüterinizdən həmişəlik silmək və verilənlərin məxfiliyini artırmaq üçün hazırlanmış fayl silmə proqramıdır."
+
+#: data/com.github.ADBeveridge.Raider.metainfo.xml.in.in:12
+msgid "Within a certain limit, it is effective. However, modern SSDs use certain technologies to extend its lifetime, which has the side effect of ensuring that shredding is never perfect, and no software can fix that. But shredding significantly increases the difficulty of data recovery since it requires specialized software and hardware."
+msgstr "Müəyyən hədd daxilində o, təsirlidir. Lakin müasir SSD-lər ömürlərini uzatmaq üçün müəyyən texnologiyalardan istifadə edir və bunun nəticəsində xırdalama heç vaxt mükəmməl olmur; bunu heç bir proqram düzəldə bilməz. Amma xırdalama verilənlərin bərpasını xeyli çətinləşdirir, çünki bunun üçün xüsusi proqram və aparat lazım olur."
+
+#: src/raider-application.c:83 src/raider-shortcuts.blp:9 src/raider-window.blp:28
+msgid "Add Files"
+msgstr "Fayllar əlavə et"
+
+#: src/raider-application.c:93
+msgid "Add Folders"
+msgstr "Qovluqlar əlavə et"
+
+#: src/raider-application.c:180
+msgid "translator-credits"
+msgstr "Ramal Rahimov <jhonaluman@gmail.com>"
+
+#: src/raider-progress-info-popover.c:55
+msgid "Starting…"
+msgstr "Başlayır…"
+
+#: src/raider-progress-info-popover.c:67
+msgid "Finishing up…"
+msgstr "Bitirilir…"
+
+#: src/raider-progress-info-popover.c:75
+msgid "Estimating…"
+msgstr "Hesablanır…"
+
+#: src/raider-shortcuts.blp:6
+msgid "General"
+msgstr "Ümumi"
+
+#: src/raider-shortcuts.blp:13 src/raider-window.blp:137
+msgid "New Window"
+msgstr "Yeni pəncərə"
+
+#: src/raider-shortcuts.blp:17 src/raider-window.blp:143
+msgid "Keyboard Shortcuts"
+msgstr "Klaviatura qısayolları"
+
+#: src/raider-shortcuts.blp:21
+msgid "Close Window"
+msgstr "Pəncərəni bağla"
+
+#: src/raider-shortcuts.blp:25
+msgid "Quit"
+msgstr "Çıx"
+
+#: src/raider-window.blp:26
+msgid "Add"
+msgstr "Əlavə et"
+
+#: src/raider-window.blp:43
+msgid "Main Menu"
+msgstr "Əsas menyu"
+
+#: src/raider-window.blp:58
+msgid "Add files or drop here"
+msgstr "Fayl əlavə edin və ya bura buraxın"
+
+#: src/raider-window.blp:60
+msgid "Shredding is the obfuscation of a file with random data so the previous contents cannot be recovered."
+msgstr "Xırdalama faylın üzərinə təsadüfi verilənlər yazmaqla əvvəlki məzmununu bərpa edilməz etməkdir."
+
+#: src/raider-window.blp:96
+msgid "Clear"
+msgstr "Təmizlə"
+
+#: src/raider-window.blp:101 src/raider-window.c:388
+msgid "Shred All"
+msgstr "Hamısını xırdala"
+
+#: src/raider-window.blp:120 src/raider-window.c:441
+msgid "Abort All"
+msgstr "Hamısını dayandır"
+
+#: src/raider-window.blp:147
+msgid "About File Shredder"
+msgstr "Fayl xırdalayıcısı haqqında"
+
+#: src/raider-window.blp:156
+msgid "Open Folder"
+msgstr "Qovluğu aç"
+
+#: src/raider-window.c:177
+msgid "Stop Shredding?"
+msgstr "Xırdalama dayandırılsın?"
+
+#: src/raider-window.c:177
+msgid "Are you sure that you want to exit?"
+msgstr "Çıxmaq istədiyinizə əminsiniz?"
+
+#: src/raider-window.c:180
+msgid "_Cancel"
+msgstr "İ_mtina et"
+
+#: src/raider-window.c:180
+msgid "_Exit"
+msgstr "_Çıx"
+
+#: src/raider-window.c:229
+msgid "Could not remove filename from quick list. Please report this."
+msgstr "Fayl adını cəld siyahıdan silmək mümkün olmadı. Bunu bildirin."
+
+#: src/raider-window.c:239
+msgid "Finished shredding files"
+msgstr "Faylların xırdalanması bitdi"
+
+#: src/raider-window.c:311
+#, c-format
+msgid "This file was already added"
+msgstr "Bu fayl artıq əlavə edilib"
+
+#: src/raider-window.c:325
+msgid "Some files did not exist"
+msgstr "Bəzi fayllar mövcud deyildi"
+
+#: src/raider-window.c:337
+#, c-format
+msgid "Cannot write to “%s”"
+msgstr "“%s” faylına yazmaq olmur"
+
+#: src/raider-window.c:349
+msgid "Cannot load more files"
+msgstr "Daha çox fayl yükləmək olmur"
+
+#: src/raider-window.c:387
+msgid "Clear All"
+msgstr "Hamısını təmizlə"
+
+#: src/raider-window.c:411
+msgid "Starting Shredding…"
+msgstr "Xırdalama başlayır…"
+
+#: src/raider-window.c:463
+msgid "Aborting…"
+msgstr "Dayandırılır…"
