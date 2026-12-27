@@ -1,0 +1,198 @@
+# Persian translation for raider.
+# Copyright (C) 2026 raider's COPYRIGHT HOLDER
+# This file is distributed under the same license as the raider package.
+# Danial Behzadi <dani.behzi@ubuntu.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: raider main\n"
+"Report-Msgid-Bugs-To: https://github.com/ADBeveridge/raider/issues\n"
+"POT-Creation-Date: 2026-02-06 18:27+0000\n"
+"PO-Revision-Date: 2026-12-27 17:56+0330\n"
+"Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
+"Language-Team: Persian <fa@li.org>\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+
+#: data/com.github.ADBeveridge.Raider.desktop.in.in:3
+#: data/com.github.ADBeveridge.Raider.metainfo.xml.in.in:6
+#: src/raider-application.c:167 src/raider-application.c:223
+#: src/raider-window.blp:9 src/raider-window.blp:37
+msgid "File Shredder"
+msgstr "پرونده خرد کن"
+
+#: data/com.github.ADBeveridge.Raider.desktop.in.in:4
+#: data/com.github.ADBeveridge.Raider.metainfo.xml.in.in:7
+msgid "Permanently delete your files"
+msgstr "حذف همیشگی پرونده‌هایتان"
+
+#: data/com.github.ADBeveridge.Raider.desktop.in.in:9
+msgid "delete;remove;permanently;files;shred;data;"
+msgstr ""
+"delete;remove;permanently;files;shred;data;file "
+"shredder;حذف;برداشتن;همیشگی;پرونده;خرد;داده;"
+
+#: data/com.github.ADBeveridge.Raider.metainfo.xml.in.in:9
+msgid ""
+"File Shredder is a file deletion program designed to permanently remove "
+"sensitive files from your computer, enhancing data privacy."
+msgstr ""
+"پرونده خرد کن برنامه‌ای کوچک برای برداشتن همیشگی پرونده‌های حسّاس از رایانه به "
+"منظور بهبود محرمانگی داده‌هاست."
+
+#: data/com.github.ADBeveridge.Raider.metainfo.xml.in.in:12
+msgid ""
+"Within a certain limit, it is effective. However, modern SSDs use certain "
+"technologies to extend its lifetime, which has the side effect of ensuring "
+"that shredding is never perfect, and no software can fix that. But shredding "
+"significantly increases the difficulty of data recovery since it requires "
+"specialized software and hardware."
+msgstr ""
+"این کار تا حد مشخّصی تأثیر دارد. در حافظه‌های SSD مدرن از فناوری‌هایی برای "
+"افزایش طول عمر استفاده می‌شود که پیامد ناخواسته‌اش مطمئن نبودن از خرد شدن "
+"بی‌نقص پرونده‌هاست و هیچ نرم‌افزاری نمی‌تواند درستش کند. با این حال خرد کردن به "
+"طور چشمگیری بازیابی اطلاعات را دشوارتر می‌کند؛ چرا که نیازمند نرم‌افزار و "
+"سخت‌افزار تخصّصی خواهد بود."
+
+#: src/raider-application.c:83 src/raider-shortcuts.blp:9
+#: src/raider-window.blp:28
+msgid "Add Files"
+msgstr "افزودن پرونده‌ها"
+
+#: src/raider-application.c:93
+msgid "Add Folders"
+msgstr "افزودن شاخه‌ها"
+
+#: src/raider-application.c:180
+msgid "translator-credits"
+msgstr "دانیال بهزادی <dani.behzi@ubuntu.com>"
+
+#: src/raider-progress-info-popover.c:55
+msgid "Starting…"
+msgstr "در حال شروع…"
+
+#: src/raider-progress-info-popover.c:67
+msgid "Finishing up…"
+msgstr "پایان دادن…"
+
+#: src/raider-progress-info-popover.c:75
+msgid "Estimating…"
+msgstr "تخمین زدن…"
+
+#: src/raider-shortcuts.blp:6
+msgid "General"
+msgstr "عمومی"
+
+#: src/raider-shortcuts.blp:13 src/raider-window.blp:137
+msgid "New Window"
+msgstr "پنجرهٔ جدید"
+
+#: src/raider-shortcuts.blp:17 src/raider-window.blp:143
+msgid "Keyboard Shortcuts"
+msgstr "میان‌برهای صفحه‌کلید"
+
+#: src/raider-shortcuts.blp:21
+msgid "Close Window"
+msgstr "بستن پنجره"
+
+#: src/raider-shortcuts.blp:25
+msgid "Quit"
+msgstr "خروج"
+
+#: src/raider-window.blp:26
+msgid "Add"
+msgstr "افزودن"
+
+#: src/raider-window.blp:43
+msgid "Main Menu"
+msgstr "فهرست اصلی"
+
+#: src/raider-window.blp:58
+msgid "Add files or drop here"
+msgstr "افزودن پرونده‌ها یا انداختنشان در این‌جا"
+
+#: src/raider-window.blp:60
+msgid ""
+"Shredding is the obfuscation of a file with random data so the previous "
+"contents cannot be recovered."
+msgstr ""
+"خرد کردن عبارت است از مبهم کردن پرونده‌ای با داده‌های کاتوره‌ای تا محتوایش "
+"پیشینش قابل بازیابی نباشد."
+
+#: src/raider-window.blp:96
+msgid "Clear"
+msgstr "پاک سازی"
+
+#: src/raider-window.blp:101 src/raider-window.c:388
+msgid "Shred All"
+msgstr "خرد کردن همه"
+
+#: src/raider-window.blp:120 src/raider-window.c:441
+msgid "Abort All"
+msgstr "خاتمهٔ همه"
+
+#: src/raider-window.blp:147
+msgid "About File Shredder"
+msgstr "دربارهٔ پرونده خرد کن"
+
+#: src/raider-window.blp:156
+msgid "Open Folder"
+msgstr "گشودن شاخه"
+
+#: src/raider-window.c:177
+msgid "Stop Shredding?"
+msgstr "توقّف کرد کردن؟"
+
+#: src/raider-window.c:177
+msgid "Are you sure that you want to exit?"
+msgstr "مطمئنید که می‌خواهید خارج شوید؟"
+
+#: src/raider-window.c:180
+msgid "_Cancel"
+msgstr "_لغو"
+
+#: src/raider-window.c:180
+msgid "_Exit"
+msgstr "_خروج"
+
+#: src/raider-window.c:229
+msgid "Could not remove filename from quick list. Please report this."
+msgstr ""
+"نتوانست نام پرونده را از سیاههٔ سریع بردارد. لطفاً این مورد را گزارش دهید."
+
+#: src/raider-window.c:239
+msgid "Finished shredding files"
+msgstr "خرد کردن پرونده‌ها پایان یافت"
+
+#: src/raider-window.c:311
+#, c-format
+msgid "This file was already added"
+msgstr "این پرونده از پیش اضافه شده بود"
+
+#: src/raider-window.c:325
+msgid "Some files did not exist"
+msgstr "برخی پرونده‌ها وجود ندارند"
+
+#: src/raider-window.c:337
+#, c-format
+msgid "Cannot write to “%s”"
+msgstr "نمی‌توان روی «%s» نوشت"
+
+#: src/raider-window.c:349
+msgid "Cannot load more files"
+msgstr "نتوانست پرونده‌های بیش‌تری را بار کند"
+
+#: src/raider-window.c:387
+msgid "Clear All"
+msgstr "پاک‌سازی همه"
+
+#: src/raider-window.c:411
+msgid "Starting Shredding…"
+msgstr "آغاز خرد کردن…"
+
+#: src/raider-window.c:463
+msgid "Aborting…"
+msgstr "خاتمه دادن…"
