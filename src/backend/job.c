@@ -18,7 +18,7 @@ typedef struct
 } Job;
 
 // Shredding engine.
-static bool corrupt_pass(Job *job, const char *filename, off_t file_size)
+static bool corrupt_pass(Job *job, const char *filename, off_t file_size, int pass_num)
 {
     FILE *fp = fopen(filename, "r+");
     if (fp == NULL)

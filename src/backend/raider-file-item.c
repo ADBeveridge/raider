@@ -6,10 +6,11 @@ struct _RaiderFileItem
     GFile *file;
     gchar *name;
     gchar *path;
-    gboolean is_folder;
+    gchar *warning;
 
-    double progress;
+    gboolean is_folder;
     gboolean status;
+    double progress;
 };
 
 G_DEFINE_TYPE(RaiderFileItem, raider_file_item, G_TYPE_OBJECT)
@@ -18,10 +19,13 @@ enum
 {
     PROP_0,
     PROP_PROGRESS,
+    PROP_WARNING,
     N_PROPS
 };
 
-static GParamSpec *obj_properties[N_PROPS] = {NULL,};
+static GParamSpec *obj_properties[N_PROPS] = {
+    NULL,
+};
 
 enum
 {
@@ -42,12 +46,15 @@ static void raider_file_item_get_property(GObject *object, guint property_id, GV
 
     switch (property_id)
     {
-        case PROP_PROGRESS:
-            g_value_set_double(value, self->progress);
-            break;
-        default:
-            G_OBJECT_WARN_INVALID_PROPERTY_ID(object, property_id, pspec);
-            break;
+    case PROP_PROGRESS:
+        g_value_set_double(value, self->progress);
+        break;
+    case PROP_WARNING:
+        g_value_set_string(value, self->warning);
+        break;
+    default:
+        G_OBJECT_WARN_INVALID_PROPERTY_ID(object, property_id, pspec);
+        break;
     }
 }
 
@@ -57,12 +64,15 @@ static void raider_file_item_set_property(GObject *object, guint property_id, co
 
     switch (property_id)
     {
-        case PROP_PROGRESS:
-            self->progress = g_value_get_double(value);
-            break;
-        default:
-            G_OBJECT_WARN_INVALID_PROPERTY_ID(object, property_id, pspec);
-            break;
+    case PROP_PROGRESS:
+        self->progress = g_value_get_double(value);
+        break;
+    case PROP_WARNING:
+        self->warning = g_value_get_string(value);
+        break;
+    default:
+        G_OBJECT_WARN_INVALID_PROPERTY_ID(object, property_id, pspec);
+        break;
     }
 }
 
@@ -85,6 +95,7 @@ static void raider_file_item_class_init(RaiderFileItemClass *klass)
     object_class->set_property = raider_file_item_set_property;
 
     obj_properties[PROP_PROGRESS] = g_param_spec_double("progress", "Progress", "Shredding progress", 0.0, 1.0, 0.0, G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY);
+    obj_properties[PROP_WARNING] = g_param_spec_string("warning", "Warning", "Warning information", NULL, G_PARAM_READWRITE);
     g_object_class_install_properties(object_class, N_PROPS, obj_properties);
 
     obj_signals[SIGNAL_SHRED_QUEUED] = g_signal_new("shred-queued", G_TYPE_FROM_CLASS(klass), G_SIGNAL_RUN_LAST, 0, NULL, NULL, NULL, G_TYPE_NONE, 0);
@@ -92,7 +103,6 @@ static void raider_file_item_class_init(RaiderFileItemClass *klass)
     obj_signals[SIGNAL_SHRED_FINISHED] = g_signal_new("shred-finished", G_TYPE_FROM_CLASS(klass), G_SIGNAL_RUN_LAST, 0, NULL, NULL, NULL, G_TYPE_NONE, 0);
     obj_signals[SIGNAL_SHRED_ABORTED] = g_signal_new("shred-aborted", G_TYPE_FROM_CLASS(klass), G_SIGNAL_RUN_LAST, 0, NULL, NULL, NULL, G_TYPE_NONE, 0);
     obj_signals[SIGNAL_SHRED_FAILED] = g_signal_new("shred-failed", G_TYPE_FROM_CLASS(klass), G_SIGNAL_RUN_LAST, 0, NULL, NULL, NULL, G_TYPE_NONE, 0);
-    
 }
 
 static void raider_file_item_init(RaiderFileItem *self)
@@ -136,6 +146,11 @@ gchar *raider_file_item_get_path(RaiderFileItem *item)
     return item->path;
 }
 
+gchar *raider_file_item_get_warning(RaiderFileItem *item)
+{
+    return item->warning;
+}
+
 gboolean raider_file_item_is_folder(RaiderFileItem *item)
 {
     return item->is_folder;
@@ -147,7 +162,6 @@ typedef struct
     RaiderFileItem *item;
     double progress;
 } ProgressPayload;
-
 
 static gboolean notify_raider_file_row_of_start(gpointer data)
 {
@@ -200,4 +214,3 @@ void raider_file_item_set_finished_async(RaiderFileItem *self)
 {
     g_main_context_invoke(NULL, notify_raider_file_row_of_finish, g_object_ref(self));
 }
-

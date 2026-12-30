@@ -7,12 +7,21 @@
 #include <sys/types.h>
 #include <gio/gio.h>
 
+typedef enum {
+    PASS_BYTES,
+    PASS_RANDOM
+} pass_mode;
+
+typedef struct {
+    pass_mode mode;
+    uint8_t byte;
+} pass;
+
 typedef struct strategy
 {
-    int passes;
-     int thread_count;
-    const char *pattern;
-    int pattern_len;
+    const pass *passes;
+    int pass_count;
+
     bool verifyWrite;
     bool obfuscateFilename;
 

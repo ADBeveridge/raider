@@ -60,6 +60,15 @@ void shred_manager_remove_file(ShredManager *self, RaiderFileItem *item)
 void shred_manager_add_file(ShredManager *self, GFile *file)
 {
     RaiderFileItem *item = raider_file_item_new(file);
+
+    strategy strat = getStrategy(raider_file_item_get_path(item));
+    g_object_set(item, "warning", strat.warning, NULL);
+
+    if (strat.warning != NULL)
+    {
+    printf("%s\n", strat.warning);
+    }
+
     g_list_store_append(self->store, item);
 }
 

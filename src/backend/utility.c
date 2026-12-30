@@ -11,7 +11,7 @@ strategy getStrategy(const char *filename)
     if (statfs(filename, &fs_info) != 0)
     {
         fprintf(stderr, "Error getting filesystem info.\n");
-        return (strategy){0, 0, NULL, 0, false, false, "Error getting filesystem info"};
+        return (strategy){0, NULL, 0, false, false, "Could not retrieve filesystem information"};
     }
 
     __fsword_t filesystem = fs_info.f_type;
@@ -19,14 +19,40 @@ strategy getStrategy(const char *filename)
     switch (filesystem)
     {
     case EXT4_SUPER_MAGIC:
-        return (strategy){3, 1, "\x00\xFF\x55", 3, false, false, NULL};
+        return (strategy){
+            {
+                {PASS_BYTES, 0xFF},
+                {PASS_BYTES, 0x55},
+                {PASS_RANDOM, 0},
+            },
+            3,
+            false,
+            false,
+            NULL
+        };
 
     case BTRFS_SUPER_MAGIC:
-        return (strategy){3, 1, "0", 1, false, false, "Shredding not guaranteed on a copy-on-write filesystem"};
+        return (strategy){
+            {
+                {PASS_RANDOM, 0},
+            },
+            1,
+            false,
+            false,
+            "Shredding not guaranteed on a copy-on-write filesystem"
+        };
 
     default:
         g_print("Detected Filesystem Magic: 0x%lX\n", (unsigned long)filesystem);
-        return (strategy){0, 0, NULL, 0, false, false, "File is on an unknown filesystem"};
+        return (strategy){
+            {
+                {PASS_BYTES, 0},
+            },
+            1,
+            false,
+            false,
+            "Unknown filesystem, using default settings"
+        };
     }
 }
 

@@ -13,5 +13,6 @@ double raider_file_item_get_progress(RaiderFileItem *item);
 GFile *raider_file_item_get_file(RaiderFileItem *item);
 gchar *raider_file_item_get_name(RaiderFileItem *item);
 gchar *raider_file_item_get_path(RaiderFileItem *item);
+gchar *raider_file_item_get_warning(RaiderFileItem *item);
 gboolean raider_file_item_is_folder(RaiderFileItem *item);
 RaiderFileItem *raider_file_item_new(GFile *file);

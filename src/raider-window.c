@@ -260,7 +260,7 @@ static void raider_window_open_files_finish(GObject *source_object, GAsyncResult
     for (GList *l = file_list; l != NULL; l = l->next)
     {
         GFile *file = l->data;
-        shred_manager_add_file(window->shred_manager, file); // The backend owns the list model the UI is built on.
+        shred_manager_add_file(window->shred_manager, file); // Adding the file to the backend list will automatically build the UI element when the list changes.
     }
 
     g_list_free(file_list);
@@ -279,7 +279,7 @@ static void raider_window_open_files_thread(GTask *task, gpointer source_object,
     }
     prepared_files = g_list_reverse(prepared_files);
 
-    /* Always complete the task, including an empty batch. */
+    // Return the prepped list.
     g_task_return_pointer(task, prepared_files, (GDestroyNotify)g_list_free_full);
 
     // raider_window_open_file_finish() is called here.
