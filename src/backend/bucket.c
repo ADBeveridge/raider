@@ -25,11 +25,11 @@ void bucket_shred(Bucket *self)
         bool res;
         if (raider_file_item_is_folder(item))
         {
-            res = corrupt_folder(item, &self->strategy, self->cancel);
+            res = corrupt_folder(item, self->cancel);
         }
         else
         {
-            res = corrupt_file(item, &self->strategy, self->cancel);
+            res = corrupt_file(item, self->cancel);
         }
 
         if (!res)

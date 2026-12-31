@@ -18,12 +18,12 @@
 
 #define _DEFAULT_SOURCE
 
-#include "raider-config.h"
 #include "raider-window.h"
-#include "raider-file-row.h"
+#include "backend/raider-file-item.h"
 #include "backend/shred-manager.h"
 #include "backend/utility.h"
-#include "backend/raider-file-item.h"
+#include "raider-config.h"
+#include "raider-file-row.h"
 #include <fcntl.h>
 #include <glib.h>
 #include <glib/gi18n.h>
@@ -95,7 +95,7 @@ static void raider_window_init(RaiderWindow *self)
 {
     gtk_widget_init_template(GTK_WIDGET(self));
 
-    g_autoptr(GSimpleAction) shred_action = g_simple_action_new_stateful("shred", NULL, g_variant_new_string ("idle"));
+    g_autoptr(GSimpleAction) shred_action = g_simple_action_new_stateful("shred", NULL, g_variant_new_string("idle"));
     g_signal_connect(shred_action, "activate", G_CALLBACK(raider_window_shred_files), self);
     g_action_map_add_action(G_ACTION_MAP(self), G_ACTION(shred_action));
 
@@ -196,14 +196,14 @@ static void raider_window_exit_response(GtkDialog *dialog, gchar *response, Raid
     }
 }
 
-static GFile *get_host_path(GFile *file)
+static GFile *get_host_file(GFile *file)
 {
     g_autofree gchar *path = g_file_get_path(file);
 
     if (path != NULL)
     {
         gchar host_path[4096];
-        ssize_t len = getxattr(path, "user.document-portal.host-path", host_path, sizeof(host_path) - 1);
+        ssize_t len = lgetxattr(path, "user.document-portal.host-path", host_path, sizeof(host_path) - 1);
 
         if (len > 0)
         {
@@ -266,23 +266,30 @@ static void raider_window_open_files_finish(GObject *source_object, GAsyncResult
     g_list_free(file_list);
 }
 
-/* All filesystem work must be done here. */
+/* Filesystem work done here. */
 static void raider_window_open_files_thread(GTask *task, gpointer source_object, gpointer task_data, GCancellable *cancellable)
 {
     GList *files = task_data;
     GList *prepared_files = NULL;
 
-    // Get the host path from the Flatpak portal.
     for (GList *l = files; l != NULL; l = l->next)
     {
-        prepared_files = g_list_prepend(prepared_files, get_host_path(G_FILE(l->data)));
+        GFile *file = get_host_file(G_FILE(l->data));
+        g_autofree char *filename = g_file_get_path(file);
+
+        struct statfs fs_info;
+        if (statfs(filename, &fs_info) != 0)
+        {
+            g_object_unref(file);
+            continue;
+        }
+
+        prepared_files = g_list_prepend(prepared_files, file);
     }
     prepared_files = g_list_reverse(prepared_files);
 
     // Return the prepped list.
     g_task_return_pointer(task, prepared_files, (GDestroyNotify)g_list_free_full);
-
-    // raider_window_open_file_finish() is called here.
 }
 
 void raider_window_open_files(RaiderWindow *window, GList *file_list)
@@ -305,7 +312,8 @@ static void raider_window_shred_files_finish(GObject *source_object, GAsyncResul
     // 1. Aborted because user wanted to close the window.
     if (window->close_after_abort)
     {
-        if (error != NULL) g_error_free(error);
+        if (error != NULL)
+            g_error_free(error);
         gtk_window_destroy(GTK_WINDOW(window));
         return;
     }
@@ -316,7 +324,8 @@ static void raider_window_shred_files_finish(GObject *source_object, GAsyncResul
         raider_window_show_toast(window, _("Shredding aborted."));
 
         // The GTask generates a cancellation error behind the scenes, so we safely free it here.
-        if (error != NULL) g_error_free(error);
+        if (error != NULL)
+            g_error_free(error);
     }
     // 3. Write error occurred on a file.
     else if (!success)
@@ -353,16 +362,16 @@ static void raider_window_shred_files(GSimpleAction *action, GVariant *parameter
     // Take a snapshot and notify file items that shredding has been queued.
     GListModel *model = shred_manager_get_model(self->shred_manager);
     guint n_items = g_list_model_get_n_items(model);
-    GPtrArray *snapshot = g_ptr_array_new_full (n_items, g_object_unref);
+    GPtrArray *snapshot = g_ptr_array_new_full(n_items, g_object_unref);
     for (guint i = 0; i < n_items; i++)
     {
         RaiderFileItem *item = g_list_model_get_item(model, i);
         g_signal_emit_by_name(item, "shred-queued");
-        g_ptr_array_add (snapshot, item);
+        g_ptr_array_add(snapshot, item);
     }
 
     GTask *task = g_task_new(self->shred_manager, self->cancel_shredding, raider_window_shred_files_finish, self);
-    g_task_set_task_data (task, snapshot, (GDestroyNotify) g_ptr_array_unref);
+    g_task_set_task_data(task, snapshot, (GDestroyNotify)g_ptr_array_unref);
     g_task_run_in_thread(task, shred_manager_task_thread);
     g_object_unref(task);
 }
@@ -376,7 +385,8 @@ static void raider_window_abort_shredding(GtkWidget *widget, gpointer data)
     window->show_notification = FALSE;
 
     // Cancel the shredding operation.
-    if (window->cancel_shredding != NULL) {
+    if (window->cancel_shredding != NULL)
+    {
         g_cancellable_cancel(window->cancel_shredding);
     }
 
@@ -390,4 +400,3 @@ static void raider_window_abort_shredding(GtkWidget *widget, gpointer data)
         g_object_unref(item);
     }
 }
-

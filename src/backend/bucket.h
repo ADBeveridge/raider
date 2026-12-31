@@ -14,7 +14,6 @@ typedef struct Bucket
 
     char *name;
     dev_t deviceID;
-    struct strategy strategy;
 } Bucket;
 
 void bucket_add_file(Bucket *self, RaiderFileItem *fi);

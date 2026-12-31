@@ -61,13 +61,15 @@ void shred_manager_add_file(ShredManager *self, GFile *file)
 {
     RaiderFileItem *item = raider_file_item_new(file);
 
-    strategy strat = getStrategy(raider_file_item_get_path(item));
-    g_object_set(item, "warning", strat.warning, NULL);
-
-    if (strat.warning != NULL)
+    // We checked if we can query fs info when we opened the file, so its reasonable to assume that 
+    // get_warning will not fail, so we fail silently here.
+    char *warning = get_warning(raider_file_item_get_path(item));
+    if (warning == NULL)
     {
-    printf("%s\n", strat.warning);
+        return;
     }
+    
+    g_object_set(item, "warning", warning, NULL);
 
     g_list_store_append(self->store, item);
 }
@@ -125,11 +127,8 @@ void shred_manager_task_thread(GTask *task, gpointer source_object, gpointer tas
         /* If not, make a new one. */
         if (!found)
         {
-            strategy strat = getStrategy(filename);
-
             Bucket *new_bucket = g_new0(Bucket, 1);
             new_bucket->deviceID = id;
-            new_bucket->strategy = strat;
             new_bucket->cancel = cancellable;
             buckets = g_list_append(buckets, new_bucket);
 

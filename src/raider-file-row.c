@@ -117,7 +117,8 @@ void raider_file_row_bind_item(RaiderFileRow *self, RaiderFileItem *item)
     adw_preferences_row_set_title(ADW_PREFERENCES_ROW(self), raider_file_item_get_name(item));
     adw_action_row_set_subtitle(ADW_ACTION_ROW(self), raider_file_item_get_path(item));
 
-    if (raider_file_item_get_warning(item) != NULL)
+    char *s = raider_file_item_get_warning(item);
+    if (s != NULL && s[0] != '\0')
     {
         gtk_widget_set_visible(GTK_WIDGET(self->warning_button), TRUE);
         gtk_label_set_text(GTK_LABEL(self->warning_label), raider_file_item_get_warning(item));

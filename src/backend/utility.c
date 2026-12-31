@@ -5,69 +5,42 @@
 #include <stdio.h>
 #include <unistd.h>
 
-strategy getStrategy(const char *filename)
+const char *get_warning(const char *filename)
 {
     struct statfs fs_info;
     if (statfs(filename, &fs_info) != 0)
     {
-        fprintf(stderr, "Error getting filesystem info.\n");
-        return (strategy){0, NULL, 0, false, false, "Could not retrieve filesystem information"};
+        return NULL;
     }
 
-    __fsword_t filesystem = fs_info.f_type;
-
-    switch (filesystem)
+    switch (fs_info.f_type)
     {
-    case EXT4_SUPER_MAGIC:
-        return (strategy){
-            {
-                {PASS_BYTES, 0xFF},
-                {PASS_BYTES, 0x55},
-                {PASS_RANDOM, 0},
-            },
-            3,
-            false,
-            false,
-            NULL
-        };
-
     case BTRFS_SUPER_MAGIC:
-        return (strategy){
-            {
-                {PASS_RANDOM, 0},
-            },
-            1,
-            false,
-            false,
-            "Shredding not guaranteed on a copy-on-write filesystem"
-        };
+        return "Shredding not guaranteed on a copy-on-write filesystem";
 
     default:
-        g_print("Detected Filesystem Magic: 0x%lX\n", (unsigned long)filesystem);
-        return (strategy){
-            {
-                {PASS_BYTES, 0},
-            },
-            1,
-            false,
-            false,
-            "Unknown filesystem, using default settings"
-        };
+        //printf("Detected Filesystem Magic: 0x%lX\n", (unsigned long)fs_info.f_type);
+        return "";
     }
 }
 
 bool check_file(const char *filename)
 {
     struct stat st;
+
+    if (filename == NULL)
+    {
+        return false;
+    }
     if (lstat(filename, &st) != 0)
     {
         return false;
     }
-    if (S_ISLNK(st.st_mode) == 1)
+    if (S_ISLNK(st.st_mode))
     {
         return false;
     }
-    if (S_ISREG(st.st_mode) == 0)
+    if (!S_ISREG(st.st_mode))
     {
         return false;
     }
