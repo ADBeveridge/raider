@@ -15,8 +15,21 @@ const char *get_warning(const char *filename)
 
     switch (fs_info.f_type)
     {
+    case FUSE_SUPER_MAGIC:
+        return "Shredding not guaranteed on userspace filesystems";
+
+    case XFS_SUPER_MAGIC:
+        return "Shredding not always guaranteed on XFS";
+
     case BTRFS_SUPER_MAGIC:
+    case ZFS_SUPER_MAGIC:
         return "Shredding not guaranteed on a copy-on-write filesystem";
+
+    case NFS_SUPER_MAGIC:
+    case SMB_SUPER_MAGIC:
+    case CIFS_SUPER_MAGIC:
+    case AFS_SUPER_MAGIC:
+        return "Shredding not guaranteed on a network filesystem";
 
     default:
         //printf("Detected Filesystem Magic: 0x%lX\n", (unsigned long)fs_info.f_type);
