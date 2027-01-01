@@ -37,7 +37,7 @@ GListModel *shred_manager_get_model(ShredManager *self)
 
 void shred_manager_clear_files(ShredManager *self)
 {
-    g_list_store_remove_all(self->store);
+    g_list_store_remove_all(self->store); // Cleans up the RaiderFileRows inside automatically.
 }
 
 void shred_manager_remove_file(ShredManager *self, RaiderFileItem *item)
@@ -57,20 +57,8 @@ void shred_manager_remove_file(ShredManager *self, RaiderFileItem *item)
     }
 }
 
-void shred_manager_add_file(ShredManager *self, GFile *file)
+void shred_manager_add_file(ShredManager *self, RaiderFileItem *item)
 {
-    RaiderFileItem *item = raider_file_item_new(file);
-
-    // We checked if we can query fs info when we opened the file, so its reasonable to assume that 
-    // get_warning will not fail, so we fail silently here.
-    char *warning = get_warning(raider_file_item_get_path(item));
-    if (warning == NULL)
-    {
-        return;
-    }
-    
-    g_object_set(item, "warning", warning, NULL);
-
     g_list_store_append(self->store, item);
 }
 
@@ -82,7 +70,6 @@ void master_bucket_worker(gpointer data, gpointer user_data)
 // Runs in its own thread, and just sleeps waiting for the buckets to finish after pushing
 void shred_manager_task_thread(GTask *task, gpointer source_object, gpointer task_data, GCancellable *cancellable)
 {
-    ShredManager *self = (ShredManager *)source_object;
     GError *error = NULL;
     GList *buckets = NULL;
     GPtrArray *items = (GPtrArray *)task_data;

@@ -9,7 +9,6 @@ struct _RaiderFileItem
     gchar *warning;
 
     gboolean is_folder;
-    gboolean status;
     double progress;
 };
 
@@ -68,7 +67,8 @@ static void raider_file_item_set_property(GObject *object, guint property_id, co
         self->progress = g_value_get_double(value);
         break;
     case PROP_WARNING:
-        self->warning = g_value_get_string(value);
+        g_clear_pointer(&self->warning, g_free);
+        self->warning = g_value_dup_string(value);
         break;
     default:
         G_OBJECT_WARN_INVALID_PROPERTY_ID(object, property_id, pspec);
@@ -83,6 +83,7 @@ static void raider_file_item_dispose(GObject *object)
     g_clear_object(&self->file);
     g_clear_pointer(&self->name, g_free);
     g_clear_pointer(&self->path, g_free);
+    g_clear_pointer(&self->warning, g_free);
 
     G_OBJECT_CLASS(raider_file_item_parent_class)->dispose(object);
 }
@@ -108,6 +109,7 @@ static void raider_file_item_class_init(RaiderFileItemClass *klass)
 static void raider_file_item_init(RaiderFileItem *self)
 {
     self->progress = 0.0;
+    self->warning = NULL;
 }
 
 RaiderFileItem *raider_file_item_new(GFile *file)
@@ -144,11 +146,6 @@ gchar *raider_file_item_get_name(RaiderFileItem *item)
 gchar *raider_file_item_get_path(RaiderFileItem *item)
 {
     return item->path;
-}
-
-gchar *raider_file_item_get_warning(RaiderFileItem *item)
-{
-    return item->warning;
 }
 
 gboolean raider_file_item_is_folder(RaiderFileItem *item)

@@ -12,7 +12,7 @@ G_DECLARE_FINAL_TYPE(ShredManager, shred_manager, SHRED_MANAGER, MANAGER, GObjec
 
 ShredManager *shred_manager_new(void);
 GListModel *shred_manager_get_model(ShredManager *self);
-void shred_manager_add_file(ShredManager *self, GFile *file);
+void shred_manager_add_file(ShredManager *self, RaiderFileItem *item);
 void shred_manager_clear_files(ShredManager *self);
 void shred_manager_remove_file(ShredManager *self, RaiderFileItem *item);
 void shred_manager_task_thread(GTask *task, gpointer source_object, gpointer task_data, GCancellable *cancellable);

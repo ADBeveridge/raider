@@ -255,41 +255,59 @@ static void raider_window_open_files_finish(GObject *source_object, GAsyncResult
     RaiderWindow *window = RAIDER_WINDOW(source_object);
 
     GError *error = NULL;
-    GList *file_list = g_task_propagate_pointer(G_TASK(res), &error);
+    GList *item_list = g_task_propagate_pointer(G_TASK(res), &error);
 
-    for (GList *l = file_list; l != NULL; l = l->next)
+    for (GList *l = item_list; l != NULL; l = l->next)
     {
-        GFile *file = l->data;
-        shred_manager_add_file(window->shred_manager, file); // Adding the file to the backend list will automatically build the UI element when the list changes.
+        shred_manager_add_file(window->shred_manager, l->data);
     }
 
-    g_list_free(file_list);
+    g_list_free(item_list);
 }
 
 /* Filesystem work done here. */
 static void raider_window_open_files_thread(GTask *task, gpointer source_object, gpointer task_data, GCancellable *cancellable)
 {
     GList *files = task_data;
-    GList *prepared_files = NULL;
+    GList *prepared_list = NULL;
 
     for (GList *l = files; l != NULL; l = l->next)
     {
-        GFile *file = get_host_file(G_FILE(l->data));
+        g_autoptr(GFile) file = get_host_file(G_FILE(l->data));
         g_autofree char *filename = g_file_get_path(file);
 
-        struct statfs fs_info;
-        if (statfs(filename, &fs_info) != 0)
+        struct stat st;
+        if (lstat(filename, &st) != 0)
         {
-            g_object_unref(file);
+            g_printerr("Not able to query file information\n");
+            continue;
+        }
+        if (S_ISLNK(st.st_mode))
+        {
+            g_printerr("Symbolic links are not allowed!\n");
+            continue;
+        }
+        if (!S_ISREG(st.st_mode))
+        {
+            g_printerr("Not a regular file!\n");
             continue;
         }
 
-        prepared_files = g_list_prepend(prepared_files, file);
+        RaiderFileItem *item = raider_file_item_new(file);
+        const char *warning = get_warning(raider_file_item_get_path(item));
+        if (warning == NULL)
+        {
+            g_object_unref(item);
+            continue;
+        }
+        g_object_set(item, "warning", warning, NULL);
+
+        prepared_list = g_list_prepend(prepared_list, item);
     }
-    prepared_files = g_list_reverse(prepared_files);
+    prepared_list = g_list_reverse(prepared_list);
 
     // Return the prepped list.
-    g_task_return_pointer(task, prepared_files, (GDestroyNotify)g_list_free_full);
+    g_task_return_pointer(task, prepared_list, NULL);
 }
 
 void raider_window_open_files(RaiderWindow *window, GList *file_list)

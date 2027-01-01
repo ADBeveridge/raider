@@ -8,7 +8,6 @@
 #include <gio/gio.h>
 
 const char *get_warning(const char *filename);
-bool check_file(const char *filename);
 off_t get_folder_size_recursive(GFile *folder);
 
 #endif // CORRUPT_UTILITY_H

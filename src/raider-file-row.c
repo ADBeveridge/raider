@@ -103,7 +103,6 @@ static void raider_file_row_class_init(RaiderFileRowClass *klass)
     gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), RaiderFileRow, remove_revealer);
     gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), RaiderFileRow, spinner_revealer);
     gtk_widget_class_bind_template_child(GTK_WIDGET_CLASS(klass), RaiderFileRow, progress_revealer);
-
 }
 
 void raider_file_row_bind_item(RaiderFileRow *self, RaiderFileItem *item)
@@ -117,17 +116,18 @@ void raider_file_row_bind_item(RaiderFileRow *self, RaiderFileItem *item)
     adw_preferences_row_set_title(ADW_PREFERENCES_ROW(self), raider_file_item_get_name(item));
     adw_action_row_set_subtitle(ADW_ACTION_ROW(self), raider_file_item_get_path(item));
 
-    char *s = raider_file_item_get_warning(item);
+    char *s = NULL;
+    g_object_get(item, "warning", &s, NULL);
     if (s != NULL && s[0] != '\0')
     {
         gtk_widget_set_visible(GTK_WIDGET(self->warning_button), TRUE);
-        gtk_label_set_text(GTK_LABEL(self->warning_label), raider_file_item_get_warning(item));
+        gtk_label_set_text(GTK_LABEL(self->warning_label), s);
     }
     else
     {
         gtk_widget_set_visible(GTK_WIDGET(self->warning_button), FALSE);
     }
-    
+    g_free(s);
 
     g_object_bind_property(item, "progress", self->progress_paintable, "progress", G_BINDING_SYNC_CREATE);
     g_object_bind_property(item, "progress", self->progress_popover, "progress", G_BINDING_SYNC_CREATE);
@@ -194,4 +194,3 @@ RaiderFileRow *raider_file_row_new()
     RaiderFileRow *row = g_object_new(RAIDER_TYPE_FILE_ROW, NULL);
     return row;
 }
-

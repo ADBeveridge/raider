@@ -26,9 +26,9 @@ static bool corrupt_verify(Job *job, const char *filename, off_t file_size)
 static bool shred(Job *job, const char *filename, off_t file_size)
 {
     // Check file.
-    if (!check_file(filename))
+    if (access(filename, W_OK) != 0)
     {
-        g_printerr("File checks failed!\n");
+        g_printerr("Cannot write to file!\n");
         return false;
     }
 
@@ -92,13 +92,13 @@ static bool shred(Job *job, const char *filename, off_t file_size)
         return false;
     }
     fclose(fp);
-    return true;
 
     // Rename the file, and delete it.
     g_autofree char *dir = g_path_get_dirname(filename);
     g_autofree char *target = g_build_filename(dir, "000000000", NULL);
     if (rename(filename, target) != 0) // Failure to rename isn't too big of a deal really.
     {
+        g_printerr("Failed to rename file!\n");
         // Just unlink the existing file.
         if (unlink(filename) != 0)
         {

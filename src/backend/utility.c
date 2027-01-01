@@ -24,29 +24,6 @@ const char *get_warning(const char *filename)
     }
 }
 
-bool check_file(const char *filename)
-{
-    struct stat st;
-
-    if (filename == NULL)
-    {
-        return false;
-    }
-    if (lstat(filename, &st) != 0)
-    {
-        return false;
-    }
-    if (S_ISLNK(st.st_mode))
-    {
-        return false;
-    }
-    if (!S_ISREG(st.st_mode))
-    {
-        return false;
-    }
-    return true;
-}
-
 off_t get_folder_size_recursive(GFile *folder)
 {
     off_t total_size = 0;
